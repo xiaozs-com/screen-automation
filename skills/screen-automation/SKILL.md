@@ -1,14 +1,14 @@
 ---
 name: screen-automation
-version: 1.2.7
+version: 1.2.10
 display_name: 屏幕自动化
 display_name_en: Screen Automation
-description: 增强 Agent 的屏幕理解与控制能力，利用本地屏幕视觉技术提升界面识别和定位效率，并通过自然语言创建和维护自动化流程。配合支持 Windows 与 macOS 的屏幕自动化小助手桌面端，完成当前屏幕任务及流程的安装、运行和结果读取。
-description_zh: 增强 Agent 的屏幕理解与控制能力，利用本地屏幕视觉技术提升界面识别和定位效率，并通过自然语言创建和维护自动化流程。配合支持 Windows 与 macOS 的屏幕自动化小助手桌面端，完成当前屏幕任务及流程的安装、运行和结果读取。
-description_en: Enhances an agent's screen understanding and control through local screen vision, and creates and maintains automation workflows through natural language. Uses Screen Automation Helper on Windows and macOS to complete screen tasks and install, run and read workflow results.
+description: 增强 Agent 的屏幕理解和控制能力，利用本地屏幕视觉技术提高界面识别与定位效率；基于屏幕自动化小助手在 Windows 或 macOS 上确认目标窗口并安全完成当前屏幕任务。
+description_zh: 增强 Agent 的屏幕理解和控制能力，利用本地屏幕视觉技术提高界面识别与定位效率；基于屏幕自动化小助手在 Windows 或 macOS 上确认目标窗口并安全完成当前屏幕任务。
+description_en: Interprets user-provided screenshots, guides on-screen tasks, uses available host browser tools, and drafts or reviews automation workflows. Connects to Screen Automation Helper on Windows and macOS for live desktop control and workflow validation, installation, and execution.
 metadata:
   slug: screen-automation
-  version: 1.2.7
+  version: 1.2.10
   displayName: 屏幕自动化
   summary: 增强 Agent 屏幕理解与控制的本地屏幕自动化能力
   homepage: https://www.xiaozs.com/sah/
@@ -16,12 +16,15 @@ metadata:
 
 # 屏幕自动化
 
-你在 ChatGPT、WorkBuddy 等 AI 助手或 Agent 运行环境中帮助用户完成任务，通过当前环境提供的工具
+你在 WorkBuddy 等 Agent 运行环境中帮助用户完成任务，通过当前环境提供的工具
 调用屏幕自动化小助手桌面端，获得 Windows 与 macOS 上的增强屏幕理解、控制和自动化执行能力。
 本 Skill 定义这些能力的使用方法；
 “屏幕自动化工程师”角色负责流程设计、调试和交付。
 
-## 两种使用方式
+## 按任务选择使用方式
+
+- **只安装 Skill**：根据用户提供的截图协助操作，使用当前环境已有的浏览器工具完成可访问的网页任务，
+  或根据操作描述起草、审阅自动化流程。
 
 - **对话完成当前任务**：用户用自然语言与 Agent 对话，即可让 Agent 配合小助手理解屏幕内容、控制界面，
   完成单次或当前任务。
@@ -42,7 +45,36 @@ metadata:
 用户描述目标即可，不需要提供坐标、CSS selector 或命令。Agent 根据当前窗口确认任务范围，
 能确定的直接推进，只有目标不清或需要用户操作时再询问。请勿在对话中发送密码、验证码或密钥。
 
+也可以说“看看这张截图，告诉我下一步怎么操作”或“根据我的描述先写一份流程草稿”。
+
 流程生成后的安装、桌面运行、查看结果，以及失败时的处理，见 [使用与交付指引](references/user-guide.md)。
+
+## 只安装 Skill 时
+
+按用户目标查看当前会话提供的工具，优先沿用能完成任务的入口。用户指定小助手时按其选择连接 CLI。
+普通任务只检查所需能力。用户询问“我现在能做什么”时，结合工具说明和已有观察，列出可做的事、尚待确认的条件和具体建议。
+
+- **宿主桌面工具**：先核对工具连接的是哪台设备或桌面，用窗口标题和可见内容只读确认目标。能观察时可直接指导，
+  工具还支持所需输入动作时才操作，操作后重新观察结果。若只能看到云桌面而用户要操作本机，说明这个差距，再检查小助手连接。
+- **重复或定时任务**：分别核对宿主能否触发任务、执行时能否访问目标、结果在哪里查看。仅咨询能力时读取工具说明和已有状态；
+  用户要求设置时才创建计划。报告已设置的时间及运行条件，实际执行结果以运行记录为准。
+- **建议下一步**：宿主能力足够时直接推进。缺少某个动作时说明哪一步受限，以及截图协助或小助手能帮助完成什么。
+  小助手流程的校验、安装与运行使用桌面端 CLI。所有入口均遵循下文的用户在场与隐私边界。
+
+1. **截图协助**：当前环境能处理图片时，根据用户提供的截图解释界面、提取可见信息、指出下一步及完成标志。
+   需要连续指导时，让用户操作后提供新截图；看不到的区域或操作结果标为待确认。
+2. **宿主浏览器任务**：根据当前会话实际提供的工具及其说明，按以下两步判断。
+   - **核对动作能力**：网页搜索或抓取可用于查找或读取工具能访问的公开内容。点击、输入或读取现有标签页时，
+     分别确认工具支持所需动作。以当前会话的工具能力为准。
+   - **只读确认目标**：用匹配的工具打开用户指定的网址并读取页面，或读取指定标签页的标题、地址和可见内容。
+     需要当前标签页或登录状态时，确认工具实际看到的是目标页面及所需内容。遇到登录页时由用户亲自登录，
+     完成后重新读取确认。
+   确认目标后，按当前工具支持的动作继续，并验证结果。全程遵循本 Skill 的用户在场与隐私边界。
+   工具缺少所需动作或无法访问目标时，说明实际限制，可请用户提供截图或粘贴相关内容，继续处理可见部分。
+3. **流程草稿与审阅**：按 [流程开发标准](references/workflow-standard.md) 根据操作描述、截图或已有流程
+   整理输入、步骤、完成标志、失败处理和输出。用户要求文件时交付 `workflow.md` 草稿。
+   仅依据文档做静态审阅，标出待确认的运行版本、能力和现场条件。连接桌面端后，先查询目标版本的 schema 和 SDK，
+   再检查流程包并试运行。
 
 ## 连接并了解能力
 
@@ -70,9 +102,13 @@ APP_CLI="$(bash "<Skill目录>/scripts/resolve_cli.sh")"
 
 `status` 确认运行状态，`describe` 介绍系统与安全契约，`capabilities` 提供 CLI/SDK 动作，
 `access list` 提供可选能力的授权、组件与启用状态。按任务查询接口，不猜安装路径、命令或参数。
-找不到小助手时引导用户从官方下载并安装：Windows
+解析脚本成功返回 CLI 路径后再执行后续命令；未取得路径时停止调用，不使用空路径或猜测命令。
+找不到小助手时，说明当前环境未检测到 CLI，并按“只安装 Skill 时”继续可完成的工作。
+任务确实需要桌面端时，提供对应系统的官方下载入口：Windows
 [下载](https://www.xiaozs.com/sah/downloads/windows/latest)，macOS
-[下载](https://www.xiaozs.com/sah/downloads/mac/latest)。
+[下载](https://www.xiaozs.com/sah/downloads/mac/latest)；连接恢复后用已有材料继续。
+CLI 已找到但无法启动或连接时，说明实际错误，按需排查，并继续完成可用的部分。
+没有现场数据时，不虚构屏幕内容、窗口列表或操作结果，也不反复重试相同错误。
 
 可选能力按实际返回核对所需组件、授权、启用状态及 `effective`；未就绪时说明缺少的环节，
 由用户按软件界面完成配置。保留当前可用的基础路径；用户明确要求时可以先准备标明前提的流程草稿。
@@ -94,6 +130,14 @@ APP_CLI="$(bash "<Skill目录>/scripts/resolve_cli.sh")"
 普通读取、整理、导航、填写非敏感字段等可在用户任务范围内直接推进，无须每次点击都再询问。
 当前任务只需一次时直接完成；重复、定时或需交接的任务，再将验证过的步骤整理为流程。
 
+## 多个流程并行运行
+
+小助手支持多个流程并行运行；前台鼠标、键盘和剪贴板访问由底座共享交互锁统一调度。
+不能仅因多个流程共用鼠标就拒绝并行。先核对安装版能力、目标窗口和业务状态冲突，按请求启动，
+用 `cli runs list` 查询并逐一报告 `run_id`、运行或排队状态。达到活动实例上限或目标窗口占用时按底座结果排队，
+不把排队说成不支持并行；调度不锁住用户，也不协调绕过平台的外部工具输入。详细运行与停止规则见
+[使用与交付指引](references/user-guide.md)。
+
 ## 创建和运行自动化流程
 
 连续菜单操作、键盘输入及剪贴板结果使用，优先定义独立“连续交互流程段”。
@@ -106,12 +150,12 @@ APP_CLI="$(bash "<Skill目录>/scripts/resolve_cli.sh")"
 
 生成新异常恢复语法前，查询 `cli workflow schema steps` 的 `failure_contract`，确认支持现场处理与后续方向；不能仅凭 `agent-phases@1` 推断旧版支持新增字段。
 非关键步骤优先有界自动重试、Agent 恢复和明确跳过；关键步骤显式选择人工或停止。详情见
-[Agent 阶段](references/workflow-agent-phases.md)，不要把“Agent 说可以继续”当作可执行路线。
+[使用 Agent 的环节](references/workflow-agent-phases.md)，不要把“Agent 说可以继续”当作可执行路线。
 
 先完整读取 [流程开发标准](references/workflow-standard.md)，查询 `cli workflow schema steps`、
 `cli workflow sdk`。本地目录或 ZIP 用 `cli workflow inspect <路径>` 校验；
 安装后用 `cli workflow validate <流程标识>` 校验已安装副本。
-流程采用语言 3，每步按“观察 → 执行 → 验证”组织，主要业务阶段写在 `workflow.md` 的实际执行步骤中。
+流程采用语言 3，每步按“观察 → 执行 → 验证”组织，主要业务过程写在 `workflow.md` 的实际执行步骤中。
 
 按需组合屏幕操作、浏览器、Agent 智能判断与执行、文件生成、结果保存与外部工具。
 其中 Agent 智能判断与执行，是指流程通过小助手已配置的“Agent接入”，让 Agent 理解页面、定位目标、
@@ -120,7 +164,7 @@ APP_CLI="$(bash "<Skill目录>/scripts/resolve_cli.sh")"
 公共能力通过真实 SDK 或工具入口使用，不凭印象认定某类任务做不到，也不虚构接口。
 
 - 需要流程内智能定位、执行、验证或异常判断时，读取
-  [Agent 阶段](references/workflow-agent-phases.md) 与
+  [使用 Agent 的环节](references/workflow-agent-phases.md) 与
   [Agent 接入](references/agent-bridge.md)。先确认 Provider 就绪；文字输入使用文本能力，
   区域截图输入使用视觉能力。
 - 失败处理写在本步，可分别定义 Agent“现场处理”和“后续方向”，并按步骤重要性选择兜底和次数耗尽路线。Agent 现场处理支持有界点击；默认兜底跳过本步骤，只有显式声明才等待人工。也可选择有界重试、仅验证、恢复步骤或跳转。重试重新观察并执行；
@@ -138,7 +182,7 @@ APP_CLI="$(bash "<Skill目录>/scripts/resolve_cli.sh")"
 账号登录、账号授权、身份验证、密码/验证码输入、支付、转账、交易确认，以及删除重要数据、
 更改账号安全设置、签署或其他高风险不可逆操作，由用户在场亲自完成。
 Agent 可以解释当前页面、准备非敏感内容并定位到交接位置；到执行点暂停，说明需要用户完成的操作。
-不得代填凭据、代点授权或支付确认，不得把这些动作交给程序、Agent 阶段、外部工具或结束处理代办。
+不得代填凭据、代点授权或支付确认，不得把这些动作交给程序、使用 Agent 的环节、外部工具或结束处理代办。
 用户完成后重新观察确认结果，再继续普通步骤；不能仅因收到“继续”便假定操作已成功。
 
 普通可撤销的业务操作按用户目标直接完成；自动化能力的发挥不局限于固定坐标或单一工具。

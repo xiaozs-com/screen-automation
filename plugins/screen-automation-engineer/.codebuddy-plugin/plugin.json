@@ -1,6 +1,6 @@
 {
   "name": "screen-automation-engineer",
-  "version": "1.2.7",
+  "version": "1.2.10",
   "description": "Provides strong screen understanding and control with local screen-vision technology, and creates and maintains automation workflows through natural language.",
   "author": {
     "name": "xiaozs-com",
@@ -24,7 +24,7 @@
   },
   "displayDescription": {
     "en": "Provides strong screen understanding and control with local screen-vision technology, and creates and maintains automation workflows through natural language.",
-    "zh": "具备强大的屏幕理解与控制能力，利用本地屏幕视觉技术提升界面识别和定位效率，并通过自然语言创建和维护自动化流程。"
+    "zh": "强大的屏幕理解与控制能力，利用本地屏幕视觉提升界面识别和定位效率，通过自然语言创建和维护自动化流程。"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "02-Engineering",
